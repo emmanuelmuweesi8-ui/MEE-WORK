@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LETTER SOUNDS FUN!! · LITTLE SOUNDS FUN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---- RESET & GLOBAL ---- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #fef9e7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 4px solid #f1c40f;
+        }
+        /* ---- HEADER & NAV ---- */
+        .header {
+            background: #2ecc71;
+            padding: 20px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid #27ae60;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #1e8b4c;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            font-size: 1rem;
+            display: block;
+            color: #f1f9f0;
+            font-weight: 400;
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-tab {
+            background: rgba(255,255,255,0.25);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.25s;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .nav-tab:hover { background: rgba(255,255,255,0.5); transform: scale(1.05); }
+        .nav-tab.active {
+            background: #fff;
+            color: #2ecc71;
+            box-shadow: 0 4px 0 #1e8b4c;
+        }
+        /* ---- PAGES ---- */
+        .page {
+            display: none;
+            padding: 30px 35px;
+            animation: fadeIn 0.3s ease;
+        }
+        .page.active { display: block; }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        /* ---- COMMON ---- */
+        h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-left: 8px solid #f1c40f;
+            padding-left: 18px;
+        }
+        h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin: 20px 0 12px;
+        }
+        .card {
+            background: #f9f9f9;
+            border-radius: 28px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            border: 2px solid #ecf0f1;
+        }
+        .card-highlight {
+            background: #fef9e7;
+            border-color: #f1c40f;
+        }
+        .btn {
+            background: #3498db;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 4px 0 #217dbb;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #217dbb; }
+        .btn-success {
+            background: #2ecc71;
+            box-shadow: 0 4px 0 #1e8b4c;
+        }
+        .btn-success:hover { box-shadow: 0 6px 0 #1e8b4c; }
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .mt-20 { margin-top: 20px; }
+        .text-muted { color: #7f8c8d; }
+
+        /* ---- CHILDREN PARTICIPATION SCENE (SVG wrapper) ---- */
+        .participation-scene {
+            background: #fef9e7;
+            border-radius: 30px;
+            padding: 15px;
+            border: 3px dashed #f1c40f;
+            text-align: center;
+        }
+        .participation-scene svg {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .participation-scene figcaption {
+            margin-top: 12px;
+            font-weight: 600;
+            color: #2c3e50;
+            background: #fff;
+            padding: 8px 18px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 2px solid #2ecc71;
+        }
+
+        /* ---- LEARN PAGE ---- */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .letter-btn {
+            aspect-ratio: 1/1;
+            background: #3498db;
+            border: none;
+            border-radius: 18px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #217dbb;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .letter-btn:hover { transform: scale(1.08); background: #5dade2; }
+        .letter-btn:active { transform: scale(0.95); }
+        .picture-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        .picture-item {
+            background: #fff;
+            border-radius: 30px;
+            padding: 15px 20px;
+            border: 3px solid #ecf0f1;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            min-width: 120px;
+        }
+        .picture-item:hover { border-color: #f1c40f; transform: scale(1.03); }
+        .picture-item .emoji { font-size: 4rem; display: block; }
+        .picture-item .word { font-weight: 600; font-size: 1.2rem; margin-top: 5px; }
+
+        /* ---- PLAY PAGE ---- */
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .game-col {
+            flex: 1 1 200px;
+            background: #f0f8ff;
+            border-radius: 30px;
+            padding: 20px;
+            min-height: 200px;
+            border: 2px dashed #a9cce3;
+        }
+        .game-col h4 { text-align: center; margin-bottom: 15px; color: #2c3e50; }
+        .game-item {
+            background: #fff;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 8px 0;
+            text-align: center;
+            font-size: 2rem;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .game-item.selected {
+            border-color: #f1c40f;
+            background: #fef9e7;
+        }
+        .game-item.matched {
+            border-color: #2ecc71;
+            background: #d5f5e3;
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        /* ---- REFLECT ---- */
+        .reflect-form textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px solid #bdc3c7;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            min-height: 100px;
+            resize: vertical;
+        }
+        .reflect-form textarea:focus {
+            border-color: #2ecc71;
+            outline: none;
+        }
+        .saved-reflection {
+            background: #ecf0f1;
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin-top: 10px;
+            border-left: 6px solid #2ecc71;
+        }
+        .saved-reflection small { color: #7f8c8d; }
+
+        /* ---- STUDENT INFO ---- */
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .student-info input {
+            padding: 12px 18px;
+            border: 2px solid #bdc3c7;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-family: 'Quicksand', sans-serif;
+            background: #fff;
+        }
+        .student-info input:focus {
+            border-color: #2ecc71;
+            outline: none;
+        }
+
+        @media (max-width: 700px) {
+            .header { flex-direction: column; align-items: stretch; gap: 15px; }
+            .nav-tabs { justify-content: center; }
+            .student-info { grid-template-columns: 1fr; }
+            .letter-grid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">
+            <h1>🔤 LETTER SOUNDS FUN!!</h1>
+            <span>Little Sounds Fun · 5–6 years</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-page="home">🏠 Home</button>
+            <button class="nav-tab" data-page="about">📖 About</button>
+            <button class="nav-tab" data-page="learn">🔤 Learn</button>
+            <button class="nav-tab" data-page="play">🎮 PLAY</button>
+            <button class="nav-tab" data-page="reflect">💭 REFLECT</button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE: HOME                                                 -->
+    <!-- ========================================================= -->
+    <div id="page-home" class="page active">
+        <div class="welcome-banner" style="background:linear-gradient(135deg,#f1c40f,#f39c12);border-radius:30px;padding:30px;color:#2c3e50;text-align:center;margin-bottom:25px;">
+            <h2 style="border:none;font-size:2.8rem;color:#fff;text-shadow:2px 2px 0 #b7950b;">👋 WELCOME, Little Sounds Fun!</h2>
+            <p style="font-size:1.3rem;color:#fff;font-weight:600;">Are you ready for <strong>Letter Sounds Fun!!</strong>? 🎶</p>
+            <p style="font-size:1.1rem;margin-top:10px;color:#fff;">Click, listen, sing, and play your way through the alphabet!</p>
+            <button class="btn btn-success" onclick="speakText('Welcome to Letter Sounds Fun!! Let\'s learn letter sounds together!')">🔊 HEAR WELCOME</button>
+        </div>
+
+        <!-- 👧👦 CHILDREN PARTICIPATING – ILLUSTRATION -->
+        <div class="participation-scene">
+            <h3 style="margin-top:0;">👦👧 Look at our little learners in action!</h3>
+            <!-- SVG Illustration: Two children matching letter A -->
+            <svg viewBox="0 0 450 180" style="width:100%; max-width:450px; height:auto; margin:0 auto; display:block;">
+                <!-- Background mat -->
+                <rect width="450" height="180" rx="30" fill="#fef9e7" stroke="#f1c40f" stroke-width="4"/>
+               
+                <!-- Child 1 (left) -->
+                <circle cx="110" cy="80" r="30" fill="#f5b041" /> <!-- head -->
+                <circle cx="98" cy="72" r="5" fill="#2c3e50" /> <!-- eye -->
+                <circle cx="122" cy="72" r="5" fill="#2c3e50" /> <!-- eye -->
+                <path d="M 100 90 Q 110 100 120 90" stroke="#2c3e50" stroke-width="4" fill="none" /> <!-- smile -->
+                <rect x="85" y="108" width="50" height="45" rx="12" fill="#3498db" /> <!-- body -->
+                <rect x="75" y="120" width="18" height="30" rx="6" fill="#f5b041" /> <!-- leg -->
+                <rect x="127" y="120" width="18" height="30" rx="6" fill="#f5b041" /> <!-- leg -->
+                <circle cx="75" cy="50" r="8" fill="#e74c3c" /> <!-- hair bow -->
+               
+                <!-- Child 2 (right) -->
+                <circle cx="310" cy="80" r="30" fill="#d4a373" /> <!-- head -->
+                <circle cx="298" cy="72" r="5" fill="#2c3e50" /> <!-- eye -->
+                <circle cx="322" cy="72" r="5" fill="#2c3e50" /> <!-- eye -->
+                <path d="M 300 90 Q 310 100 320 90" stroke="#2c3e50" stroke-width="4" fill="none" /> <!-- smile -->
+                <rect x="285" y="108" width="50" height="45" rx="12" fill="#e74c3c" /> <!-- body -->
+                <rect x="275" y="120" width="18" height="30" rx="6" fill="#d4a373" /> <!-- leg -->
+                <rect x="327" y="120" width="18" height="30" rx="6" fill="#d4a373" /> <!-- leg -->
+               
+                <!-- Tablet / Card in middle -->
+                <rect x="170" y="85" width="80" height="60" rx="12" fill="#fff" stroke="#2ecc71" stroke-width="4" />
+                <text x="210" y="128" font-size="40" font-weight="bold" fill="#2c3e50" text-anchor="middle" font-family="Arial">Aa</text>
+                <!-- Sound waves icon -->
+                <path d="M 190 75 Q 210 65 230 75" stroke="#3498db" stroke-width="4" fill="none" />
+                <path d="M 185 68 Q 210 55 235 68" stroke="#3498db" stroke-width="4" fill="none" />
+               
+                <!-- Speech bubble -->
+                <rect x="180" y="15" width="120" height="30" rx="20" fill="#fff" stroke="#f1c40f" stroke-width="3"/>
+                <text x="240" y="35" font-size="16" fill="#2c3e50" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700">/a/ as in apple!</text>
+                <polygon points="225,45 240,55 255,45" fill="#fff" stroke="#f1c40f" stroke-width="3"/>
+               
+                <!-- Stars / confetti -->
+                <text x="20" y="30" font-size="24">⭐</text>
+                <text x="400" y="25" font-size="24">🌟</text>
+                <text x="380" y="160" font-size="20">✨</text>
+                <text x="30" y="170" font-size="20">✨</text>
+            </svg>
+            <figcaption>🗣️ "I can associate sounds with letters!" – Active participation through play</figcaption>
+            <!-- INSTRUCTION TO REPLACE WITH REAL IMAGES -->
+            <p style="font-size:0.9rem; color:#7f8c8d; margin-top:8px; border-top:1px dashed #bdc3c7; padding-top:8px;">
+            💡 <img src="C:\Users\EMERSON CAVANI\Desktop\FIT\IMG-20260716-WA0089.jpg" alt="Children participating" style="max-width:100%; border-radius:20px;"&gt;</em>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📋 STUDENTY DETAILS</h3>
+            <div class="student-info">
+                <input type="text" id="studentName" placeholder="Your Name" value="NAMBI SHARIFAH">
+                <input type="text" id="regNumber" placeholder="Registration Number" value="2026/MTOL/013332U">
+            </div>
+            <p style="margin-top:15px; font-weight:600;">COURSE UNITE: DCEX1103 – ICTs in ECCE</p>
+            <p><strong>Learning Experience:</strong> Letter Sounds Fun!!</p>
+        </div>
+
+        <div class="card card-highlight">
+            <h3>🌟 Your Progress</h3>
+            <p id="progressDisplay">You have completed <strong>0</strong> activities. Keep going!</p>
+            <button class="btn btn-success" onclick="resetProgress()">🔄 Reset Progress</button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE: ABOUT                                                -->
+    <!-- ========================================================= -->
+    <div id="page-about" class="page">
+        <h2>📖 ABOUT THIS FUN</h2>
+
+        <!-- CHILDREN PARTICIPATING – SCENE 2 -->
+        <div class="participation-scene" style="margin-bottom:20px;">
+            <svg viewBox="0 0 450 160" style="width:100%; max-width:450px; height:auto; margin:0 auto; display:block;">
+                <rect width="450" height="160" rx="30" fill="#eafaf1" stroke="#2ecc71" stroke-width="4"/>
+                <!-- Three children heads in a row -->
+                <circle cx="80" cy="60" r="25" fill="#f5b041" />
+                <circle cx="80" cy="60" r="8" fill="#fff" opacity="0.3" />
+                <text x="80" y="68" font-size="24" text-anchor="middle" font-family="sans-serif">👧</text>
+               
+                <circle cx="225" cy="50" r="25" fill="#d4a373" />
+                <text x="225" y="58" font-size="24" text-anchor="middle" font-family="sans-serif">👦</text>
+               
+                <circle cx="370" cy="60" r="25" fill="#f5b041" />
+                <text x="370" y="68" font-size="24" text-anchor="middle" font-family="sans-serif">🧒</text>
+               
+                <!-- Laptops / devices in front -->
+                <rect x="50" y="105" width="60" height="35" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+                <rect x="55" y="110" width="50" height="25" rx="4" fill="#3498db" />
+               
+                <rect x="195" y="95" width="60" height="35" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+                <rect x="200" y="100" width="50" height="25" rx="4" fill="#e74c3c" />
+               
+                <rect x="340" y="105" width="60" height="35" rx="8" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+                <rect x="345" y="110" width="50" height="25" rx="4" fill="#f1c40f" />
+               
+                <!-- floating letters -->
+                <text x="30" y="30" font-size="20" fill="#2ecc71" font-weight="bold">B</text>
+                <text x="420" y="35" font-size="20" fill="#e74c3c" font-weight="bold">M</text>
+                <text x="120" y="25" font-size="16" fill="#3498db">S</text>
+                <text x="330" y="20" font-size="16" fill="#f39c12">T</text>
+               
+                <!-- big heading -->
+                <text x="225" y="148" font-size="18" fill="#2c3e50" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700">🔤 "We explore sounds together!"</text>
+            </svg>
+            <figcaption>Children actively participating in ICT‑supported phonics learning</figcaption>
+            <p style="font-size:0.9rem; color:#7f8c8d; margin-top:8px;">💡 <img src="C:\Users\EMERSON CAVANI\Desktop\FIT\IMG-20260716-WA0086.jpg" alt="Children learning"&gt; if desired.</em></p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 TARGET COMPETENCE</h3>
+            <p style="font-size:1.6rem; font-weight:700; color:#2ecc71;">"I can associate sounds with letters."</p>
+            <p><strong>Age Group:</strong> 5 – 6 years</p>
+            <p><strong>Purpose:</strong> Help children recognise letter sounds, identify beginning sounds, and interact with letters through playful ICT‑supported experiences.</p>
+        </div>
+        <div class="card">
+            <h3>🛠️ ICT TOOLS USED</h3>
+            <ul style="list-style:none; display:flex; flex-wrap:wrap; gap:10px; padding:0;">
+                <li style="background:#ecf0f1; padding:8px 16px; border-radius:30px;">🔊 Speech Synthesis</li>
+                <li style="background:#ecf0f1; padding:8px 16px; border-radius:30px;">🎨 Emoji & Images</li>
+                <li style="background:#ecf0f1; padding:8px 16px; border-radius:30px;">📦 localStorage (Database)</li>
+                <li style="background:#ecf0f1; padding:8px 16px; border-radius:30px;">🖱️ JavaScript Interactivity</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🧩 TPACK INTEGRATION</h3>
+            <ul style="padding-left:20px;">
+                <li><strong>Content (CK):</strong> Letter‑sound correspondence, beginning sounds.</li>
+                <li><strong>Pedagogy (PK):</strong> Play‑based, multisensory, exploration, <strong>active child participation</strong>.</li>
+                <li><strong>Technology (TK):</strong> Web browser, speech, interactive games.</li>
+                <li><strong>TPACK:</strong> Technology amplifies playful phonics learning with children at the centre.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE: LEARN                                                -->
+    <!-- ========================================================= -->
+    <div id="page-learn" class="page">
+        <h2>🔤 Learn Letter Sounds</h2>
+        <div class="card card-highlight">
+            <h3>🎵 Click any letter to hear its sound!</h3>
+            <div class="letter-grid" id="letterGrid"></div>
+        </div>
+        <div class="card">
+            <h3>🖼️ Picture‑Word Associations</h3>
+            <p>Click a picture to hear its beginning sound.</p>
+            <div class="picture-row" id="pictureRow"></div>
+        </div>
+        <div class="card">
+            <h3>📖 Digital Flashcards</h3>
+            <div id="flashcardDisplay" style="font-size:3rem; text-align:center; padding:20px; background:#ecf0f1; border-radius:30px;">
+                A 🍎 → /a/
+            </div>
+            <div class="flex-center mt-20">
+                <button class="btn" onclick="prevFlashcard()">◀ Previous</button>
+                <button class="btn" onclick="nextFlashcard()">Next ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE: PLAY                                                 -->
+    <!-- ========================================================= -->
+    <div id="page-play" class="page">
+        <h2>🎮 Play & Match!</h2>
+
+        <!-- CHILDREN PARTICIPATING – SCENE 3 (small) -->
+        <div class="participation-scene" style="margin-bottom:20px; padding:10px;">
+            <svg viewBox="0 0 400 80" style="width:100%; max-width:400px; height:auto; margin:0 auto; display:block;">
+                <rect width="400" height="80" rx="30" fill="#f4ecf7" stroke="#9b59b6" stroke-width="3"/>
+                <circle cx="60" cy="40" r="20" fill="#f5b041" /><text x="60" y="48" font-size="20" text-anchor="middle">🧒</text>
+                <circle cx="340" cy="40" r="20" fill="#d4a373" /><text x="340" y="48" font-size="20" text-anchor="middle">👧</text>
+                <rect x="140" y="35" width="120" height="20" rx="10" fill="#2ecc71" />
+                <text x="200" y="51" font-size="14" fill="#fff" text-anchor="middle" font-weight="700" font-family="Quicksand">🎯 Match the sounds!</text>
+                <text x="80" y="20" font-size="18">⭐</text>
+                <text x="320" y="20" font-size="18">🌟</text>
+            </svg>
+            <figcaption>Children playing the letter‑sound matching game</figcaption>
+        </div>
+
+        <div class="card">
+            <h3>🔊 Match the Letter to the Picture</h3>
+            <p>Click a letter, then click the picture that starts with that sound.</p>
+            <div class="game-area" id="gameArea">
+                <div class="game-col" id="gameLetters">
+                    <h4>📌 Letters</h4>
+                </div>
+                <div class="game-col" id="gamePictures">
+                    <h4>🖼️ Pictures</h4>
+                </div>
+            </div>
+            <div id="gameFeedback" style="margin-top:15px; font-weight:700; font-size:1.2rem;"></div>
+            <button class="btn btn-success mt-20" onclick="resetGame()">🔄 New Game</button>
+        </div>
+
+        <div class="card">
+            <h3>🎵 Songs & Rhymes</h3>
+            <div class="flex-center">
+                <button class="btn" onclick="speakText('A is for apple, a a apple. B is for ball, b b ball.')">🎤 Sing /a/ & /b/</button>
+                <button class="btn" onclick="speakText('C is for cat, c c cat. D is for dog, d d dog.')">🎤 Sing /c/ & /d/</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE: REFLECT                                              -->
+    <!-- ========================================================= -->
+    <div id="page-reflect" class="page">
+        <h2>💭 Reflect on Your Learning</h2>
+        <div class="card reflect-form">
+            <h3>📝 Write Your Reflection</h3>
+            <textarea id="reflectionInput" placeholder="What did you enjoy? What was challenging? What could be improved?"></textarea>
+            <button class="btn btn-success mt-20" onclick="saveReflection()">💾 Save Reflection</button>
+        </div>
+        <div class="card">
+            <h3>📚 Saved Reflections</h3>
+            <div id="savedReflectionsList">
+                <p class="text-muted">No reflections saved yet.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ==========================
+    // DATA & CONFIG
+    // ==========================
+    const letterSoundMap = {
+        'A': '/a/ as in apple', 'B': '/b/ as in ball', 'C': '/k/ as in cat', 'D': '/d/ as in dog',
+        'E': '/e/ as in egg', 'F': '/f/ as in fish', 'G': '/g/ as in goat', 'H': '/h/ as in house',
+        'I': '/i/ as in igloo', 'J': '/j/ as in jump', 'K': '/k/ as in kite', 'L': '/l/ as in lion',
+        'M': '/m/ as in monkey', 'N': '/n/ as in nest', 'O': '/o/ as in octopus', 'P': '/p/ as in pig',
+        'Q': '/kw/ as in queen', 'R': '/r/ as in rabbit', 'S': '/s/ as in snake', 'T': '/t/ as in turtle',
+        'U': '/u/ as in umbrella', 'V': '/v/ as in violin', 'W': '/w/ as in whale',
+        'X': '/ks/ as in fox', 'Y': '/y/ as in yak', 'Z': '/z/ as in zebra'
+    };
+
+    const pictures = [
+        { emoji: '🍎', word: 'apple', letter: 'A' }, { emoji: '⚽', word: 'ball', letter: 'B' },
+        { emoji: '🐱', word: 'cat', letter: 'C' }, { emoji: '🐶', word: 'dog', letter: 'D' },
+        { emoji: '🥚', word: 'egg', letter: 'E' }, { emoji: '🐟', word: 'fish', letter: 'F' },
+        { emoji: '🐐', word: 'goat', letter: 'G' }, { emoji: '🏠', word: 'house', letter: 'H' },
+        { emoji: '🦔', word: 'igloo', letter: 'I' }, { emoji: '🤸', word: 'jump', letter: 'J' },
+        { emoji: '🪁', word: 'kite', letter: 'K' }, { emoji: '🦁', word: 'lion', letter: 'L' },
+        { emoji: '🐒', word: 'monkey', letter: 'M' }, { emoji: '🪹', word: 'nest', letter: 'N' },
+        { emoji: '🐙', word: 'octopus', letter: 'O' }, { emoji: '🐷', word: 'pig', letter: 'P' },
+        { emoji: '👑', word: 'queen', letter: 'Q' }, { emoji: '🐇', word: 'rabbit', letter: 'R' },
+        { emoji: '🐍', word: 'snake', letter: 'S' }, { emoji: '🐢', word: 'turtle', letter: 'T' },
+        { emoji: '☂️', word: 'umbrella', letter: 'U' }, { emoji: '🎻', word: 'violin', letter: 'V' },
+        { emoji: '🐋', word: 'whale', letter: 'W' }, { emoji: '🦊', word: 'fox', letter: 'X' },
+        { emoji: '🐂', word: 'yak', letter: 'Y' }, { emoji: '🦓', word: 'zebra', letter: 'Z' }
+    ];
+
+    const flashcards = [
+        { letter: 'A', emoji: '🍎', sound: '/a/' }, { letter: 'B', emoji: '⚽', sound: '/b/' },
+        { letter: 'C', emoji: '🐱', sound: '/k/' }, { letter: 'D', emoji: '🐶', sound: '/d/' },
+        { letter: 'E', emoji: '🥚', sound: '/e/' }, { letter: 'F', emoji: '🐟', sound: '/f/' },
+        { letter: 'G', emoji: '🐐', sound: '/g/' }, { letter: 'H', emoji: '🏠', sound: '/h/' },
+        { letter: 'I', emoji: '🦔', sound: '/i/' }, { letter: 'J', emoji: '🤸', sound: '/j/' },
+        { letter: 'K', emoji: '🪁', sound: '/k/' }, { letter: 'L', emoji: '🦁', sound: '/l/' },
+        { letter: 'M', emoji: '🐒', sound: '/m/' }, { letter: 'N', emoji: '🪹', sound: '/n/' },
+        { letter: 'O', emoji: '🐙', sound: '/o/' }, { letter: 'P', emoji: '🐷', sound: '/p/' },
+        { letter: 'Q', emoji: '👑', sound: '/kw/' }, { letter: 'R', emoji: '🐇', sound: '/r/' },
+        { letter: 'S', emoji: '🐍', sound: '/s/' }, { letter: 'T', emoji: '🐢', sound: '/t/' },
+        { letter: 'U', emoji: '☂️', sound: '/u/' }, { letter: 'V', emoji: '🎻', sound: '/v/' },
+        { letter: 'W', emoji: '🐋', sound: '/w/' }, { letter: 'X', emoji: '🦊', sound: '/ks/' },
+        { letter: 'Y', emoji: '🐂', sound: '/y/' }, { letter: 'Z', emoji: '🦓', sound: '/z/' }
+    ];
+    let flashcardIndex = 0;
+
+    // ==========================
+    // SPEECH SYNTHESIS
+    // ==========================
+    function speakText(text) {
+        if (!window.speechSynthesis) return alert('Speech synthesis not supported in this browser.');
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.85;
+        utterance.pitch = 1.1;
+        utterance.lang = 'en-US';
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function speakLetterSound(letter) {
+        const sound = letterSoundMap[letter] || `letter ${letter}`;
+        speakText(`${letter} says ${sound}`);
+    }
+
+    // ==========================
+    // NAVIGATION
+    // ==========================
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const pages = {
+        home: document.getElementById('page-home'),
+        about: document.getElementById('page-about'),
+        learn: document.getElementById('page-learn'),
+        play: document.getElementById('page-play'),
+        reflect: document.getElementById('page-reflect')
+    };
+
+    navTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const pageId = this.dataset.page;
+            navTabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            Object.keys(pages).forEach(key => {
+                pages[key].classList.toggle('active', key === pageId);
+            });
+            if (pageId === 'play') resetGame();
+            if (pageId === 'reflect') loadReflections();
+            if (pageId === 'home') updateProgressDisplay();
+        });
+    });
+
+    // ==========================
+    // HOME – Progress
+    // ==========================
+    function getProgress() {
+        return parseInt(localStorage.getItem('soundSafariProgress')) || 0;
+    }
+
+    function updateProgressDisplay() {
+        const p = getProgress();
+        document.getElementById('progressDisplay').innerHTML = `You have completed <strong>${p}</strong> activities. Keep going!`;
+    }
+
+    function addProgress() {
+        const current = getProgress();
+        localStorage.setItem('soundSafariProgress', current + 1);
+        updateProgressDisplay();
+    }
+
+    function resetProgress() {
+        localStorage.setItem('soundSafariProgress', '0');
+        updateProgressDisplay();
+        alert('Progress reset!');
+    }
+
+    // ==========================
+    // LEARN – Letter Grid
+    // ==========================
+    function buildLetterGrid() {
+        const grid = document.getElementById('letterGrid');
+        grid.innerHTML = '';
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        letters.forEach(letter => {
+            const btn = document.createElement('button');
+            btn.className = 'letter-btn';
+            btn.textContent = letter;
+            btn.addEventListener('click', function() {
+                speakLetterSound(letter);
+            });
+            grid.appendChild(btn);
+        });
+    }
+
+    // ==========================
+    // LEARN – Picture Row
+    // ==========================
+    function buildPictureRow() {
+        const row = document.getElementById('pictureRow');
+        row.innerHTML = '';
+        const subset = pictures.slice(0, 8);
+        subset.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'picture-item';
+            div.innerHTML = `<span class="emoji">${p.emoji}</span><span class="word">${p.word}</span>`;
+            div.addEventListener('click', function() {
+                speakText(`${p.word} starts with ${p.letter}, ${letterSoundMap[p.letter]}`);
+            });
+            row.appendChild(div);
+        });
+    }
+
+    // ==========================
+    // LEARN – Flashcards
+    // ==========================
+    function updateFlashcard() {
+        const card = flashcards[flashcardIndex];
+        document.getElementById('flashcardDisplay').innerHTML =
+            `${card.letter} ${card.emoji} → ${card.sound}`;
+    }
+
+    function nextFlashcard() {
+        flashcardIndex = (flashcardIndex + 1) % flashcards.length;
+        updateFlashcard();
+    }
+
+    function prevFlashcard() {
+        flashcardIndex = (flashcardIndex - 1 + flashcards.length) % flashcards.length;
+        updateFlashcard();
+    }
+
+    // ==========================
+    // PLAY – Matching Game
+    // ==========================
+    let gameLetters = [];
+    let gamePictures = [];
+    let selectedLetter = null;
+    let matchedPairs = 0;
+    const totalPairs = 6;
+
+    function initGame() {
+        const allLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        const shuffled = allLetters.sort(() => Math.random() - 0.5);
+        const chosen = shuffled.slice(0, totalPairs);
+        gameLetters = chosen.map(letter => ({ letter, matched: false }));
+        gamePictures = chosen.map(letter => {
+            const pic = pictures.find(p => p.letter === letter);
+            return { ...pic, matched: false };
+        });
+        gamePictures.sort(() => Math.random() - 0.5);
+        selectedLetter = null;
+        matchedPairs = 0;
+        renderGame();
+        document.getElementById('gameFeedback').textContent = '';
+    }
+
+    function renderGame() {
+        const lettersContainer = document.getElementById('gameLetters');
+        const picsContainer = document.getElementById('gamePictures');
+        lettersContainer.innerHTML = '<h4>📌 Letters</h4>';
+        picsContainer.innerHTML = '<h4>🖼️ Pictures</h4>';
+
+        gameLetters.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'game-item' + (item.matched ? ' matched' : '');
+            div.textContent = item.letter;
+            div.dataset.index = idx;
+            if (!item.matched) {
+                div.addEventListener('click', function() {
+                    if (this.classList.contains('matched')) return;
+                    document.querySelectorAll('#gameLetters .game-item').forEach(el => el.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedLetter = idx;
+                });
+            }
+            lettersContainer.appendChild(div);
+        });
+
+        gamePictures.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'game-item' + (item.matched ? ' matched' : '');
+            div.textContent = item.emoji;
+            div.dataset.index = idx;
+            if (!item.matched) {
+                div.addEventListener('click', function() {
+                    if (this.classList.contains('matched')) return;
+                    const picIdx = parseInt(this.dataset.index);
+                    if (selectedLetter === null) {
+                        document.getElementById('gameFeedback').textContent = '👆 First click a letter!';
+                        return;
+                    }
+                    const letterObj = gameLetters[selectedLetter];
+                    const picObj = gamePictures[picIdx];
+                    if (letterObj.matched || picObj.matched) return;
+
+                    if (letterObj.letter === picObj.letter) {
+                        letterObj.matched = true;
+                        picObj.matched = true;
+                        matchedPairs++;
+                        document.getElementById('gameFeedback').textContent = '✅ Great match! 🎉';
+                        speakText(`You matched ${picObj.word} with ${letterObj.letter}`);
+                        addProgress();
+                        document.querySelectorAll('#gameLetters .game-item').forEach(el => el.classList.remove('selected'));
+                        selectedLetter = null;
+                        renderGame();
+                        if (matchedPairs === totalPairs) {
+                            document.getElementById('gameFeedback').textContent = '🎊 You matched all! You are a Letter Sounds champion! 🏆';
+                            speakText('Congratulations! You matched all the sounds!');
+                        }
+                    } else {
+                        document.getElementById('gameFeedback').textContent = '❌ Not a match. Try again!';
+                        speakText('Not a match, try again');
+                        document.querySelectorAll('#gameLetters .game-item').forEach(el => el.classList.remove('selected'));
+                        selectedLetter = null;
+                    }
+                });
+            }
+            picsContainer.appendChild(div);
+        });
+    }
+
+    function resetGame() {
+        initGame();
+    }
+
+    // ==========================
+    // REFLECT – localStorage
+    // ==========================
+    function getReflections() {
+        const data = localStorage.getItem('soundSafariReflections');
+        return data ? JSON.parse(data) : [];
+    }
+
+    function saveReflection() {
+        const input = document.getElementById('reflectionInput');
+        const text = input.value.trim();
+        if (!text) {
+            alert('Please write something before saving.');
+            return;
+        }
+        const reflections = getReflections();
+        reflections.push({
+            text: text,
+            date: new Date().toLocaleString()
+        });
+        localStorage.setItem('soundSafariReflections', JSON.stringify(reflections));
+        input.value = '';
+        loadReflections();
+        alert('Reflection saved!');
+    }
+
+    function loadReflections() {
+        const container = document.getElementById('savedReflectionsList');
+        const reflections = getReflections();
+        if (reflections.length === 0) {
+            container.innerHTML = '<p class="text-muted">No reflections saved yet.</p>';
+            return;
+        }
+        container.innerHTML = reflections.map(r =>
+            `<div class="saved-reflection"><small>${r.date}</small><p>${r.text}</p></div>`
+        ).join('');
+    }
+
+    // ==========================
+    // INITIALISATION
+    // ==========================
+    function init() {
+        buildLetterGrid();
+        buildPictureRow();
+        updateFlashcard();
+        initGame();
+        updateProgressDisplay();
+        loadReflections();
+        document.getElementById('studentName').addEventListener('change', function() {
+            localStorage.setItem('soundSafariStudentName', this.value);
+        });
+        document.getElementById('regNumber').addEventListener('change', function() {
+            localStorage.setItem('soundSafariRegNumber', this.value);
+        });
+        const savedName = localStorage.getItem('soundSafariStudentName');
+        const savedReg = localStorage.getItem('soundSafariRegNumber');
+        if (savedName) document.getElementById('studentName').value = savedName;
+        if (savedReg) document.getElementById('regNumber').value = savedReg;
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
